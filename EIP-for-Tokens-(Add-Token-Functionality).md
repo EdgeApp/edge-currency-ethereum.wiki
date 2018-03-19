@@ -30,10 +30,10 @@ Token data URLs contain "ethereum" in their schema (protocol) part and are const
     ethereum_address        = ( "0x" 40*40HEXDIG ) / ENS_NAME
     parameters              = parameter *( "&" parameter )
     parameter               = key "=" value
-    key                     = "decimals" / "symbol" / "name" / "type"
-    value                   = number (0-18) / STRING / STRING / STRING
+    key                     = "symbol" / "decimals" / "name" / "type"
+    value                   = STRING / number (0-18) / STRING / STRING
 
-Where all key + value pairs are optional, allowing for maximum flexibility on the application layer.
+Where all of the key + value pairs are optional, allowing for maximum flexibility on the application layer.
 
 
 ### Semantics
@@ -44,11 +44,10 @@ Where all key + value pairs are optional, allowing for maximum flexibility on th
 
 If using ENS names instead of hexadecimal addresses, the resolution is up to the payer, at any time between receiving the URL and sending the transaction. Hexadecimal addresses always take precedence over ENS names, i. e. even if there exists a matching ENS name consisting of 40 hexadecimal digits, it should never be resolved. Instead, the hexadecimal address should be used directly.
 
-
-* `decimals` (optional) is a whole number between 0 and 18 (inclusive)  
-* `symbol` (optional) is a token symbol (STRING)  
-* `name` (optional) is a more user-friendly name (STRING) for the token, typically the name of the project that generated the tokens  
-* `type` (optional) is the type of token (STRING), eg "ERC20". If omitted then the application layer could assume a default  
+* `symbol` (optional) is the token symbol (STRING) - Defaults to "SYM"
+* `decimals` (optional) is a whole number between 0 and 18 (inclusive) - Defaults to 18
+* `name` (optional) is a more user-friendly name (STRING) for the token, typically the name of the project that generated the tokens - Defaults to the value of symbol
+* `type` (optional) is the type of token (STRING), eg "ERC20". - Defaults to "ERC20"
 
 ## Rationale
 The proposed format is chosen to resemble `ethereum:pay` URLs as closely as possible, as both users and application programmers are already familiar with that format. Individuals generating these URLs are free to add and remove arbitrary parameters as they see fit.
